@@ -737,11 +737,13 @@
       }
 
       function yahooNaviUrl(addrs) {
-        const last = cleanForMap(addrs[addrs.length - 1]);
-        return `https://map.yahoo.co.jp/route/car?to=${enc(last)}&via=${addrs
+        const targets = addrs.slice(0, 10);
+        const to = enc(cleanForMap(targets[targets.length - 1]));
+        const via = targets
           .slice(0, -1)
-          .map((a) => enc(cleanForMap(a)))
-          .join("&via=")}`;
+          .map((a) => `&via=${enc(cleanForMap(a))}`)
+          .join("");
+        return `https://map.yahoo.co.jp/route/car?to=${to}${via}`;
       }
 
       function appleMapsUrl(addrs) {
@@ -771,7 +773,7 @@
             remainingAddrs.length + "件";
           remainingItems.forEach((el, index) => {
             el.querySelector(".addr-text").textContent =
-              `${index + 1}. ${esc(el.getAttribute("data-addr"))}`;
+              `${index + 1}. ${el.getAttribute("data-addr")}`;
           });
           const gUrl = googleMapsUrl(remainingAddrs);
           const yUrl = yahooNaviUrl(remainingAddrs);
